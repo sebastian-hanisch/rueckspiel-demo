@@ -18,8 +18,8 @@ Alle Zahlen gelten für unabhängige Poisson-Tore, gleich starke Teams (Elo-Abst
 
 - **Chance von R weiterzukommen**, bei Heim-/Auswärts-Mittel 1,3 / 1,3, 1,5 / 1,1 und 1,7 / 0,9 Tore je 90 Minuten: **ohne Auswärtstorregel 50,00 %, 50,84 %, 51,68 %**, **mit Regel 49,71 %, 50,05 %, 50,42 %** (Heim-/Auswärts-Mittel sind eine Annahme).
 - **Wert des Rückspiel-Heimrechts** (Chance von R mit dem Rückspiel zu Hause minus Chance von R mit dem Hinspiel zu Hause; bei gleich starken Teams das Doppelte des Abstands von 50 %): ohne Regel **0,00, 1,68 und 3,35 Prozentpunkte**, mit Regel **−0,58, 0,09 und 0,83 Prozentpunkte**.
-- **Ohne Verlängerung ist der Wert genau null** (Rundung ausgenommen): für jedes Heim-/Auswärts-Verhältnis, jeden Elo-Abstand, mit und ohne Regel. Das ist ein Satz des Modells (Beweis im 📐-Expander), kein Messzufall. Mit Verlängerung ist die Chance von R bei gleich starken Teams mit Heim-Mittel gleich Auswärts-Mittel und ohne Regel ebenfalls genau 50 %.
-- **Die Auswärtstorregel ändert ohne Verlängerung nichts an der Chance von R**, nur an der Stufe der Entscheidung (bei Gleichstand der Summe gewinnen die Auswärtstore für beide Teams gleich oft). Mit Verlängerung **senkt** sie bei den Voreinstellungen (Heim-Mittel 1,3 bis 1,7 bei Summe 2,6) die Chance von R: bei 1,5 / 1,1 und Elo-Abstand 0 von 50,84 % auf 50,05 %, also um 0,80 Prozentpunkte; auf dem Raster der sieben Elo-Abstände von 0 bis 300 in **7 von 7 Zeilen**, um 0,43 bis 1,38 Prozentpunkte. Bei Heim-Mittel unter Auswärts-Mittel kann sie die Chance von R heben.
+- **Ohne Verlängerung ist der Wert bei 50 : 50 im Elfmeterschießen genau null** (Rundung ausgenommen): für jedes Heim-/Auswärts-Verhältnis, jeden Elo-Abstand, mit und ohne Regel. Das ist ein Satz des Modells (Beweis im 📐-Expander), kein Messzufall. Mit Verlängerung ist die Chance von R bei gleich starken Teams mit Heim-Mittel gleich Auswärts-Mittel und ohne Regel ebenfalls genau 50 %.
+- **Die Auswärtstorregel ändert ohne Verlängerung bei 50 : 50 im Elfmeterschießen nichts an der Chance von R**, nur an der Stufe der Entscheidung (bei Gleichstand der Summe gewinnen die Auswärtstore für beide Teams gleich oft). Mit Verlängerung **senkt** sie bei den Voreinstellungen (Heim-Mittel 1,3 bis 1,7 bei Summe 2,6) die Chance von R: bei 1,5 / 1,1 und Elo-Abstand 0 von 50,84 % auf 50,05 %, also um 0,80 Prozentpunkte; auf dem Raster der sieben Elo-Abstände von 0 bis 300 in **7 von 7 Zeilen**, um 0,43 bis 1,38 Prozentpunkte. Bei Heim-Mittel unter Auswärts-Mittel kann sie die Chance von R heben, ebenso wenn R deutlich schwächer ist: bei 1,5 / 1,1 und Elo-Abstand −200 von 8,76 % auf 9,22 %.
 - **Wo der Vorteil entsteht:** bei 1,5 / 1,1 geht ein Duell in **17,97 %** der Fälle nach 2 × 90 Minuten ohne Entscheidung weiter (ohne Regel); davon werden 8,97 Prozentpunkte in der Verlängerung durch Tore entschieden, 9,01 im Elfmeterschießen. Mit Regel entscheiden die Auswärtstore 10,90 % aller Duelle, die Verlängerung wird dann nur in 7,08 % gespielt (3,53 durch Tore, 0,57 durch ein Auswärtstor von O, 2,98 gehen ins Elfmeterschießen).
 - **Heimvorteil (Experiment 1, Summe der Mittel 2,6):** Von Heim-Mittel 1,3 bis 2,0 steigt der Wert ohne Regel von 0,00 auf **5,81 Prozentpunkte**, mit Regel von −0,58 auf **2,31 Prozentpunkte**; mit Regel wechselt er bei einem Heim-Mittel von etwa **1,47** das Vorzeichen: darunter ist das Rückspiel zu Hause ein Nachteil.
 - **Stärkeunterschied (Experiment 2, Mittel 1,5 / 1,1):** Der Wert sinkt ohne Regel von **1,68** (Elo-Abstand 0) auf **0,20 Prozentpunkte** (Elo-Abstand 300), mit Regel von 0,09 auf 0,03. Der Außenseiter (Elo-Abstand −200) kommt mit 8,76 % weiter, sein Rückspiel-Heimrecht ist 0,67 Prozentpunkte wert.
@@ -54,7 +54,7 @@ Zahlen aus der exakten Rechnung, nicht aus Zufallsläufen (außer der Probe).
 | Chance von R bei 1,3 / 1,3, 1,5 / 1,1, 1,7 / 0,9 (gleich stark, mit Verlängerung) | ohne Regel 50,00 %, 50,84 %, 51,68 %; mit Regel 49,71 %, 50,05 %, 50,42 % | `test_claims.py::test_three_presets_chance_of_r`, `test_oracle_rueckspiel.py::test_skellam_oracle_on_the_note_values` |
 | Wert des Rückspiel-Heimrechts (Prozentpunkte) ohne / mit Regel, mit Verlängerung | 0,00 / −0,58 (1,3 / 1,3); 1,68 / 0,09 (1,5 / 1,1); 3,35 / 0,83 (1,7 / 0,9) | `test_claims.py::test_three_presets_value_of_the_second_leg` |
 | Ohne Verlängerung | Wert genau 0 in allen 40 Zellen (5 Elo-Abstände × 4 Heim-/Auswärts-Paare × 2 Regelstände), Chance von R bei gleich starken Teams exakt 50 % | `test_oracle_rueckspiel.py::test_without_extra_time_the_venue_order_is_worth_exactly_nothing`, `::test_equal_teams_without_extra_time_are_exactly_fifty_fifty` |
-| Regel ohne Verlängerung | ändert die Chance von R nicht (12 Zufallsinstanzen, Band 10⁻¹¹), nur die Stufe der Entscheidung | `test_eigenschaften_rueckspiel.py::test_without_extra_time_the_away_goals_rule_does_not_change_the_chance` |
+| Regel ohne Verlängerung (Elfmeterschießen 50 : 50) | ändert die Chance von R nicht (12 Zufallsinstanzen, Band 10⁻¹¹), nur die Stufe der Entscheidung | `test_eigenschaften_rueckspiel.py::test_without_extra_time_the_away_goals_rule_does_not_change_the_chance` |
 | Regel mit Verlängerung (1,5 / 1,1, Elo-Abstand 0) | Chance von R 50,84 % → 50,05 % (−0,80 Prozentpunkte); in 7 von 7 Elo-Zeilen niedriger, um 0,43 bis 1,38 Prozentpunkte | `test_claims.py::test_the_rule_lowers_the_chance_of_r_in_every_elo_row` |
 | Stufen der Entscheidung (1,5 / 1,1) | Weiterspielen nach 2 × 90 Minuten 17,97 %; ohne Regel 8,97 % Tore in der Verlängerung, 9,01 % Elfmeterschießen; mit Regel 10,90 % Auswärtstore, 3,53 % / 0,57 % / 2,98 % | `test_claims.py::test_stage_shares_at_the_defaults` |
 | Heimvorteil (Experiment 1) | ohne Regel 0,00 → 5,81, mit Regel −0,58 → 2,31 Prozentpunkte; Vorzeichenwechsel mit Regel bei Heim-Mittel 1,47 | `test_claims.py::test_experiment_1_home_advantage` |
@@ -71,7 +71,7 @@ größter Abstand 1,8 · 10⁻¹³.
 - **Vormessung bestätigt (M4):** 0,5000 / 0,5084 / 0,5168 ohne Regel und 0,4971 / 0,5005 / 0,5042 mit Regel, auf vier Stellen gleich, jetzt mit einer unabhängigen zweiten Rechnung (Skellam, Vierfachschleife) und einer Probe mit dem Zufallsgenerator der Demo.
 - **Symmetriefall präzisiert.** Der Plan hielt fest „gleiche Mittel: ohne Regel exakt 0,5 nur, wenn die Verlängerung kein Heimstadion-Vorteil hat“. Gemessen und bewiesen gilt mehr: **ohne Verlängerung exakt 0,5 bei gleich starken Teams für jedes Heim-/Auswärts-Verhältnis** (auch Heim-Mittel kleiner als Auswärts-Mittel), mit und ohne Regel;
   **mit Verlängerung nur bei Heim-Mittel gleich Auswärts-Mittel und ohne Regel**. Mit Regel und Verlängerung liegt R bei gleichen Mitteln unter 50 % (49,71 %), weil die Verlängerungstore von O dann Auswärtstore sind.
-- **Neu gegenüber dem Plan:** (a) Ohne Verlängerung ist der Ort der beiden Spiele gleichgültig (Wert genau 0, auch bei ungleich starken Teams); der ganze Vorteil entsteht in der Verlängerung. (b) Die Regel ändert ohne Verlängerung nichts an der Chance, nur an der Stufe. (c) Mit Regel und Verlängerung kippt das Vorzeichen bei Heim-Mittel 1,47 (Summe 2,6).
+- **Neu gegenüber dem Plan:** (a) Ohne Verlängerung ist der Ort der beiden Spiele gleichgültig (Wert genau 0, auch bei ungleich starken Teams); der ganze Vorteil entsteht in der Verlängerung. (b) Die Regel ändert ohne Verlängerung (bei 50 : 50 im Elfmeterschießen) nichts an der Chance, nur an der Stufe. (c) Mit Regel und Verlängerung kippt das Vorzeichen bei Heim-Mittel 1,47 (Summe 2,6).
 - **Der „kleine Befund unter zwei Prozentpunkten“ des Plans meint den Abstand von 50 %.** Der Wert des Rückspiel-Heimrechts ist bei gleich starken Teams das Doppelte davon und erreicht bei 1,7 / 0,9 ohne Regel 3,35 Prozentpunkte, bei 2,0 / 0,6 5,81; „unter zwei Prozentpunkten“ gilt für die Voreinstellung 1,5 / 1,1 (1,68) und mit Regel bei Summe 2,6 bis Heim-Mittel 1,9.
 - **Fehler im Bau gefunden und behoben:** In der ersten Fassung vertauschte `swapped` (Rollentausch von R und O für den Vergleichsfall) die Auswärts- und Heimraten falsch; die Anzeige meldete bei eingeschalteter Verlängerung einen Wert von 0,00 Prozentpunkten. Aufgefallen beim Lesen der App-Ausgabe, noch vor der Testsuite; `test_swapped_equals_the_duel_with_negated_elo` hält die richtige Abbildung fest.
 
@@ -84,7 +84,7 @@ größter Abstand 1,8 · 10⁻¹³.
 
 ## Ehrliche Grenzen
 
-- **Ein Torzahlmodell:** unabhängige Poisson-Tore mit festem Heim- und Auswärtsmittel. Echte Spiele haben Reaktionen auf den Spielstand, Korrelation niedriger Ergebnisse und wechselnde Stärke (Dixon und Coles beschreiben einen Teil davon); nichts davon ist modelliert. Ein Wissensvorteil
+- **Ein Torzahlmodell:** unabhängige Poisson-Tore mit festem Heim- und Auswärtsmittel. Echte Spiele haben Reaktionen auf den Spielstand, Korrelation niedriger Ergebnisse und wechselnde Stärke; nichts davon ist modelliert. Ein Wissensvorteil
   des Rückspiels (Kenntnis des Hinspielergebnisses) ist nicht modelliert. Die Zahlen sagen nichts über echte Wettbewerbe.
 - **Elo-Umrechnung, Verlängerung, Elfmeterschießen sind Annahmen:** Torverhältnis 10^(d/400); ein Drittel der Torrate in der Verlängerung mit unverändertem Heimvorteil; Elfmeterschießen 50 : 50. **Nur Heim-/Auswärts-Mittel und Elo-Abstand sind in ihrer Wirkung gemessen**, die Torrate der
   Verlängerung und das Elfmeterschießen nicht (für das Elfmeterschießen steht der lineare Zusammenhang in den Tests, nicht seine Größe in einem echten Wettbewerb).
@@ -95,17 +95,17 @@ größter Abstand 1,8 · 10⁻¹³.
 ## Bewusst nicht umgesetzt
 
 - **Wählbarer Vorteil im Elfmeterschießen** und Elfmeter-Reihenfolge (ABAB gegen ABBA): eigenes Thema der Wurzel der Linie („Wann zählt die Reihenfolge?“).
-- **Abhängige Tore und Spielstand-Effekte** (Dixon-Coles-Korrektur, Taktik bei Führung).
+- **Abhängige Tore und Spielstand-Effekte** (z. B. Korrektur für niedrige Ergebnisse, Taktik bei Führung).
 - **Andere Fassungen der Auswärtstorregel** (Regel nur in 90 Minuten, doppelte Zählung); nur die oben beschriebene.
 - **Wählbare Verlängerungs-Torrate:** als Regler denkbar, nicht gemessen.
 - **PDF-Export** und Turnierbäume.
 
-## Literatur (nicht im Volltext gelesen, Angaben nicht geprüft)
+## Literatur: was Messungen an echten Duellen sagen
 
-- Maher, M. J. (1982): Modelling association football scores. *Statistica Neerlandica* 36 (3), 109–118 (unabhängige Poisson-Tore mit Angriffs- und Abwehrstärke; Original nicht eingesehen).
-- Dixon, M. J., Coles, S. G. (1997): Modelling association football scores and inefficiencies in the football betting market. *Applied Statistics* 46 (2), 265–280 (Korrektur für niedrige Ergebnisse, zeitveränderliche Stärke; hier nicht umgesetzt; Original nicht eingesehen).
-- Skellam, J. G. (1946): The frequency distribution of the difference between two Poisson variates belonging to different populations. *Journal of the Royal Statistical Society* 109 (3), 296 (Verteilung der Differenz zweier Poisson-Zahlen; aus dem Gedächtnis, Original nicht eingesehen).
-- Steele, G. L., Lea, D., Flood, C. H. (2014): Fast splittable pseudorandom number generators. *OOPSLA 2014*, 453–472 (SplitMix64; Original nicht eingesehen).
+Diese Demo ist ein Modell. Zwei Untersuchungen an echten Europapokal-Duellen kommen zu verschiedenen Ergebnissen:
+
+- Eugster, M. J. A., Gertheiss, J., Kaiser, S. (2010): Having the Second Leg At Home – Advantage in the UEFA Champions League Knockout Phase? [LMU, Technical Report 80](https://epub.ub.uni-muenchen.de/11483/1/tr080.pdf). 152 K.-o.-Duelle der Champions League 1994/95 bis 2009/10: nach Kontrolle der Stärke kein Beleg für einen Vorteil des Rückspiel-Gastgebers.
+- Geenens, G., Cuddihy, T. (2017): Robust analysis of second-leg home advantage in UEFA football through better nonparametric confidence intervals for binary regression functions. [arXiv:1701.07555](https://arxiv.org/abs/1701.07555). Champions und Europa League 2009/10 bis 2014/15: bei gleicher Stärke 0,539 für den Rückspiel-Gastgeber (95 %-Intervall 0,504 bis 0,574), ohne die Duelle mit Verlängerung 0,540. Letzteres sagt dieses Modell nicht voraus: Dort gehen bei gleich starken Teams auch die ohne Verlängerung entschiedenen Duelle 50 : 50 aus.
 
 ## Verifikation
 

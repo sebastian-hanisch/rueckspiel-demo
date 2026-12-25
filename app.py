@@ -212,7 +212,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Tore unabhängig und Poisson, ohne Reaktion auf den Spielstand** | Ohne Verlängerung ist das Heimrecht im Rückspiel in diesem Modell genau null wert. Ein Wissensvorteil des Rückspiels (Kenntnis des Hinspielergebnisses) ist nicht modelliert. | Spielplanreihenfolge (ein Zustand, der vom letzten Ergebnis abhängt) |
+| **Tore unabhängig und Poisson, ohne Reaktion auf den Spielstand** | Der Satz, dass ohne Verlängerung (bei 50 : 50 im Elfmeterschießen) das Heimrecht im Rückspiel genau null wert ist, ist dann nicht mehr gesichert. Ein Wissensvorteil des Rückspiels (Kenntnis des Hinspielergebnisses) ist nicht modelliert. | Spielplanreihenfolge (ein Zustand, der vom letzten Ergebnis abhängt) |
 | **Heim- und Auswärts-Mittel sind vorgegeben** | Sie sind Reglerwerte (Voreinstellung 1,5 und 1,1), keine Schätzung aus Ergebnissen. | [`tore-remis-demo`](https://sebastianhanisch-tore-remis-demo.streamlit.app/) schätzt den Heimvorteil aus Ergebnissen |
 | **Elo-Abstand → Torverhältnis 10^(d/400)** | Eine gewählte Umrechnung, keine Messung; ein anderes Verhältnis verschiebt die Zahlen in Experiment 2. | – |
 | **Verlängerung: ein Drittel der Torrate, Heimvorteil wie in 90 Minuten** | Hier nicht auf Empfindlichkeit geprüft; der ganze Vorteil entsteht in diesem Schritt. | – |
@@ -275,7 +275,7 @@ $$P_R = P(D > 0) + [\text{Regel}]\, P(D = 0,\ W > 0) + L \left( P(e_R > e_O) + \
 
 Dabei ist $P_{\text{Elfmeter}}$ die Wahrscheinlichkeit, dass auch nach der Verlängerung nichts entschieden ist (ohne Regel $e_R = e_O$, mit Regel $e_R = e_O = 0$); ohne Verlängerung steht statt der Klammer $\pi$.
 
-**Wert des Rückspiel-Heimrechts.** Tauscht man die Heimrechte (R spielt das Hinspiel zu Hause), ist $P_R$ die Chance des anderen Teams im vertauschten Duell:
+**Wert des Rückspiel-Heimrechts.** Tauscht man die Heimrechte, spielt R das Hinspiel zu Hause; seine Chance ist dann $P_O^{\text{vertauscht}}$ (im vertauschten Duell hat R die Rolle des Hinspiel-Gastgebers):
 
 $$\Delta = P_R - P_O^{\text{vertauscht}}$$
 
@@ -285,13 +285,13 @@ $$P_O^{\text{vertauscht}} = P(D' < 0) + [\text{Regel}]\,P(D' = 0,\ W' < 0) + (1 
 
 und das ist ohne Verlängerung $P_R$ bei $\pi = 1/2$. Also gilt $\Delta = 0$; erst die Verlängerung im Stadion von R macht den Ort wichtig.
 
-**Warum ohne Verlängerung die Regel nichts an $P_R$ ändert.** Für Skellam-verteilte Differenzen gilt $P(X - Y = k) = e^{-(\mu_1 + \mu_2)} (\mu_1/\mu_2)^{k/2} I_{|k|}\!\left(2\sqrt{\mu_1 \mu_2}\right)$ mit der modifizierten Bessel-Funktion $I$. Für $W = w$ und $H = -w$ (also $D = 0$) multiplizieren sich die Faktoren $(\mu_1/\mu_2)^{k/2}$ zu
+**Warum ohne Verlängerung (bei $\pi = 1/2$) die Regel nichts an $P_R$ ändert.** Für Skellam-verteilte Differenzen gilt $P(X - Y = k) = e^{-(\mu_1 + \mu_2)} (\mu_1/\mu_2)^{k/2} I_{|k|}\!\left(2\sqrt{\mu_1 \mu_2}\right)$ mit der modifizierten Bessel-Funktion $I$. Für $W = w$ und $H = -w$ (also $D = 0$) multiplizieren sich die Faktoren $(\mu_1/\mu_2)^{k/2}$ zu
 
 $$\left(\frac{s_R}{s_O}\right)^{w/2} \left(\frac{s_O}{s_R}\right)^{w/2} = 1$$
 
-und deshalb ist $P(D = 0,\ W = w) = P(D = 0,\ W = -w)$: bei Gleichstand der Summe gewinnen die Auswärtstore für R und für O gleich oft, und die Regel verschiebt nur die Stufe der Entscheidung.
+und deshalb ist $P(D = 0,\ W = w) = P(D = 0,\ W = -w)$: bei Gleichstand der Summe gewinnen die Auswärtstore für R und für O gleich oft. Bei $\pi = 1/2$ verschiebt die Regel damit nur die Stufe der Entscheidung (sonst ändert sie $P_R$ um $(1 - 2\pi)\,P(D = 0,\ W > 0)$).
 
-**Literatur** (nicht im Volltext gelesen, Angaben nicht geprüft): Maher (1982), Modelling association football scores, Statistica Neerlandica 36; Dixon, Coles (1997), Modelling association football scores and inefficiencies in the football betting market, Applied Statistics 46; Skellam (1946), The frequency distribution of the difference between two Poisson variates belonging to different populations, Journal of the Royal Statistical Society 109.
+**Messungen an echten Duellen** (nicht Teil dieses Modells): Eugster, Gertheiss, Kaiser (2010), LMU Technical Report 80: in 152 Champions-League-Duellen (1994/95 bis 2009/10) nach Kontrolle der Stärke kein Beleg für einen Rückspiel-Vorteil. Geenens, Cuddihy (2017), arXiv:1701.07555: Champions und Europa League 2009/10 bis 2014/15, 0,539 für den Rückspiel-Gastgeber bei gleicher Stärke (95 %-Intervall 0,504 bis 0,574), ohne die Duelle mit Verlängerung 0,540; Letzteres sagt dieses Modell nicht voraus.
         """
     )
 
