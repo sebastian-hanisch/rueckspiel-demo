@@ -71,6 +71,17 @@ der Expander **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rueckspiel-zuhause-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Bei Hin- und Rückspiel treffen zwei Mannschaften zweimal aufeinander, und die Tore werden zusammengezählt. Die Frage ist, ob die Mannschaft, die das zweite Spiel zu Hause hat, dadurch öfter weiterkommt. Die Demo rechnet das mit einem einfachen Modell aus: Tore fallen zufällig, zu Hause etwas häufiger. Die beiden Spiele selbst machen darin keinen Unterschied, weil jede Mannschaft eines davon zu Hause hat und die Reihenfolge die Tore nicht beeinflusst. Der Unterschied entsteht erst in der Verlängerung, die im Stadion der Mannschaft mit dem Rückspiel stattfindet. Eine Regel, nach der bei Gleichstand die Tore im fremden Stadion zählen, kann den Vorteil verkleinern und sogar umkehren. Alles ist ein Modell mit Annahmen, keine Messung an echten Spielen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/rueckspiel-zuhause-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert ein Duell mit Hin- und Rückspiel", expanded=True):
     st.markdown(
         r"""
@@ -236,6 +247,28 @@ die Probe ist eine Stichprobe (Standardfehler wird angegeben). Im Browser mit ec
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rueckspiel-zuhause-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind das Heim-Mittel $\lambda_H$ und das Auswärts-Mittel $\lambda_G$ der Tore, der Elo-Abstand $d$ und zwei Schalter für Auswärtstorregel und Verlängerung. Gesucht sind die Wahrscheinlichkeit $P_R$, dass der Gastgeber R des Rückspiels weiterkommt, und der Wert $\Delta$ seines Heimrechts im Rückspiel.
+
+| Symbol | Bedeutung |
+|---|---|
+| $\lambda_H$, $\lambda_G$ | mittlere Tore je 90 Minuten als Gastgeber und als Gast, bei gleich starken Teams |
+| $d$ | Elo-Abstand, Stärke von R minus Stärke von O |
+| $s_R$, $s_O$ | Faktoren, mit denen die Stärke die Torraten von R und O verändert |
+| $y_{21}$, $y_{22}$ | Tore von R im Hinspiel und im Rückspiel |
+| $x_{11}$, $x_{12}$ | Tore von O im Hinspiel und im Rückspiel |
+| $D$, $W$, $H$ | Differenz R minus O bei allen Toren, bei den Auswärtstoren und bei den Heimtoren |
+| $L$ | Wahrscheinlichkeit, dass nach beiden Spielen noch alles gleich ist |
+| $e_R$, $e_O$ | Tore von R und O in der Verlängerung |
+| $\pi$ | Chance von R im Elfmeterschießen |
+| $f$ | Anteil der Torrate eines Spiels, der auf die Verlängerung entfällt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/rueckspiel-zuhause-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** Heim-Mittel $\lambda_H$, Auswärts-Mittel $\lambda_G$, Elo-Abstand $d$, die Schalter für Auswärtstorregel und Verlängerung. **Gesucht:** $P_R$, die Wahrscheinlichkeit, dass der Gastgeber R des Rückspiels weiterkommt, und der Wert des Rückspiel-Heimrechts $\Delta$.
